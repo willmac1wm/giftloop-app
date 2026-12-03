@@ -8,6 +8,7 @@ import { generateSecretSantaDraw } from '../utils/shuffle';
 import ExclusionModal from './ExclusionModal';
 import CreateExchangeWizard from './CreateExchangeWizard';
 import RevealLinksPanel from './RevealLinksPanel';
+import ServerExchangePanel from './ServerExchangePanel';
 
 export default function SecretSantaTab({
   event,
@@ -396,6 +397,9 @@ export default function SecretSantaTab({
           );
         })}
       </div>
+
+      {/* Hosted (DrawNames-style) server mode */}
+      <ServerExchangePanel />
 
       {/* Matches & Secret Sharing Hub */}
       {event.matches && (

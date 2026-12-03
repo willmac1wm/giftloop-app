@@ -30,6 +30,57 @@
 
 ---
 
+## ☁️ Hosted Mode (DrawNames-style)
+
+GiftLoop has two modes. **Local link mode** (the original) keeps everything
+on the organizer's device and shares self-contained reveal links. **Hosted
+mode** works like DrawNames: GiftLoop holds the exchange on a server and
+emails everyone their join link.
+
+In hosted mode:
+
+- The organizer creates an exchange — group name, gift date, budget amount,
+  and a message shown to the group — adds participants by name + email, and
+  sets exclusions (**mutual**: "can't draw each other").
+- The draw runs server-side and each participant is emailed a private join
+  link automatically.
+- Every participant gets a **member page** (their match, their person's wish
+  list, an anonymous-question box) and a **group page** they can return to
+  (member list, exchange details, everyone's wish lists).
+- Wish lists are product cards: paste a link from any store, write free
+  text, or add a photo — title, price, and brand show where known. Buy
+  buttons open the store; GiftLoop never handles payment. If an Amazon
+  Associates tag is configured (`AFFILIATE_AMAZON_TAG`), it is appended to
+  Amazon links automatically.
+- Anyone can reserve an item on someone else's list ("I'm giving this as a
+  gift"). The reservation is visible to every participant **except the list
+  owner**.
+- A buyer can ask their person an **anonymous question**. The owner sees
+  the question, never who asked, and answers by editing their list.
+- Organizer tools: resend a participant's invite, and email reminders to
+  anyone who hasn't joined yet. One organizer can run multiple exchanges.
+
+### Running it locally
+
+```bash
+npm run dev:api     # API on http://localhost:4174 (file store + captured mail)
+npm run dev         # the web app (Vite)
+npm run test:server # end-to-end test of the hosted flow (no real email sent)
+```
+
+By default the API uses a local JSON file store and a **capture mail
+transport** that records outgoing mail to `.giftloop-data/outbox.jsonl`
+instead of sending it — no accounts or keys needed. Configuration lives in
+`.env.example`. The production plug-in points are deliberately small:
+
+- **Database:** implement `api/_lib/stores/productionStore.js` (four
+  methods) and set `GIFTLOOP_STORE=production`.
+- **Email:** set `GIFTLOOP_MAILER=resend`, `RESEND_API_KEY`, and
+  `GIFTLOOP_FROM_EMAIL` (see `api/_lib/mailers/resendMailer.js`).
+
+The API itself is plain Vercel-style functions under `api/`, driven by the
+shared handlers in `api/_lib/handlers.js`.
+
 ## 🚀 Getting Started
 
 ### Prerequisites

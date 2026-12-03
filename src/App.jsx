@@ -4,6 +4,8 @@ import SecretSantaTab from './components/SecretSantaTab';
 import WhiteElephantTab from './components/WhiteElephantTab';
 import GiftIdeasTab from './components/GiftIdeasTab';
 import SecretRevealView from './components/SecretRevealView';
+import ServerMemberView from './components/ServerMemberView';
+import ServerGroupView from './components/ServerGroupView';
 import IosInstallModal from './components/IosInstallModal';
 import MobileBottomNav from './components/MobileBottomNav';
 import AffiliateSettingsModal from './components/AffiliateSettingsModal';
@@ -43,12 +45,19 @@ export default function App() {
   // URL Query inspection for direct secret reveal link (e.g. ?view=reveal&t=...)
   const [urlPayload, setUrlPayload] = useState(null);
   const [previewPayload, setPreviewPayload] = useState(null);
+  // Hosted (server) mode links: ?view=member&m=TOKEN and ?view=group&m=TOKEN
+  const [serverRoute, setServerRoute] = useState(null);
 
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
       const view = params.get('view');
       const token = params.get('t');
+      const memberToken = params.get('m');
+      if ((view === 'member' || view === 'group') && memberToken) {
+        setServerRoute({ view, token: memberToken });
+        return;
+      }
       if (view === 'reveal' && token) {
         const decoded = decodeSecretPayload(token);
         if (decoded) {
@@ -97,6 +106,18 @@ export default function App() {
     sound.playClick();
     setSecretSantaEvent(structuredClone(initialSecretSantaEvent));
   };
+
+  // If user opened a hosted (server mode) member or group link:
+  if (serverRoute) {
+    return (
+      <div className="min-h-screen text-slate-100 relative">
+        {snowEnabled && <Snowfall />}
+        {serverRoute.view === 'group'
+          ? <ServerGroupView token={serverRoute.token} />
+          : <ServerMemberView token={serverRoute.token} />}
+      </div>
+    );
+  }
 
   // If user opened a direct secret link via URL:
   if (urlPayload) {
