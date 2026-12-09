@@ -135,9 +135,22 @@ From Xcode, select your iPhone or simulator and hit **Run** (Cmd + R).
 
 ## 🔒 Privacy & Security
 
-- **No Email Harvesting**: Emails and phone numbers are completely optional.
-- **Zero Database Tracking**: All pairings and event data are persisted safely in the browser's `localStorage` and encoded in URL hashes.
-- **Encrypted Reveal Tokens**: Assignments are obfuscated and encoded directly into individual links so only the recipient can see who they drew.
+GiftLoop has two modes, and they store data differently:
+
+- **Link / local mode**: pairings and event data stay in the browser's
+  `localStorage` and in URL hashes. Emails and phone numbers are optional,
+  and assignments are obfuscated and encoded into individual reveal links
+  so only the recipient sees who they drew.
+- **Server (hosted) mode**: the exchange — names, the email addresses used
+  for invites, wish lists, and the draw — is stored server-side in the
+  configured store (local file store in development, Postgres in
+  production; see the production notes above). Invite emails go through
+  the configured mailer (`capture` records them locally and sends nothing;
+  `resend` sends via Resend). Access is by random per-member invite
+  tokens plus a separate organizer token — treat invite and organizer
+  links like passwords, because anyone holding one can open that view.
+  Hosted mode is therefore not "zero database" storage: do not describe
+  it that way, and only enter emails you have permission to invite.
 
 ---
 

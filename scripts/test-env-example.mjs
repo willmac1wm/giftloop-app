@@ -12,4 +12,10 @@ assert.ok(!/^DATABASE_URL=\S/m.test(envExample), 'DATABASE_URL must stay a comme
 const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 assert.ok(!readme.includes('implement `api/_lib/stores/productionStore.js`'), 'README must not claim productionStore is unimplemented');
 assert.ok(readme.includes('DATABASE_URL'), 'README must mention DATABASE_URL');
-console.log('ok - env example documents production DB vars, README matches implemented store');
+// Privacy section must not describe hosted mode as browser-only storage:
+// server mode stores exchanges server-side and accesses them by token.
+assert.ok(!readme.includes('Zero Database Tracking'), 'README privacy must not claim zero-database storage');
+assert.ok(!readme.includes('All pairings and event data are persisted safely in the browser'), 'README privacy must not claim all data stays in the browser');
+assert.ok(readme.includes('Server (hosted) mode'), 'README privacy must describe server (hosted) mode');
+assert.ok(readme.includes('per-member invite'), 'README privacy must describe per-member invite tokens');
+console.log('ok - env example documents production DB vars, README matches implemented store + hosted-mode privacy');
