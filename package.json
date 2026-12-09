@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "smoke": "node scripts/smoke-draw.mjs",
     "dev:api": "node scripts/dev-server.mjs",
-    "test:server": "node scripts/e2e-server.mjs"
+    "test:server": "node scripts/e2e-server.mjs",
+    "test:store": "node scripts/test-production-store.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^8.5.2",
