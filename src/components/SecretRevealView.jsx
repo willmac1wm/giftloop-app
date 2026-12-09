@@ -135,7 +135,7 @@ export default function SecretRevealView({ payload, onBackToOrganizer }) {
           </button>
 
           <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-6">
-            <Lock size={13} /> Encrypted client-side secret
+            <Lock size={13} /> Encoded in your link — treat it like a password
           </div>
         </div>
       ) : (

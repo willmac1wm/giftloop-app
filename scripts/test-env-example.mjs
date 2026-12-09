@@ -24,4 +24,7 @@ assert.ok(readme.includes('NOT encryption'), 'README must state reveal-token enc
 const appJsx = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
 assert.ok(!appJsx.includes('Zero email tracking'), 'App footer must not claim zero email tracking');
 assert.ok(!appJsx.includes('encrypted in browser'), 'App footer must not claim tokens are encrypted in browser');
+const revealJsx = readFileSync(new URL('../src/components/SecretRevealView.jsx', import.meta.url), 'utf8');
+assert.ok(!revealJsx.includes('Encrypted client-side secret'), 'Reveal view must not call base64-encoded reveal tokens encrypted');
+assert.ok(revealJsx.includes('Encoded in your link'), 'Reveal view must describe the reveal token as encoded in the link');
 console.log('ok - env example documents production DB vars, README matches implemented store + hosted-mode privacy');
