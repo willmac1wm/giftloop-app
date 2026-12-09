@@ -13,7 +13,8 @@
     "test:server": "node scripts/e2e-server.mjs",
     "test:store": "node scripts/test-production-store.mjs",
     "test:wiring": "node scripts/test-pg-wiring.mjs",
-    "test:mailer": "node scripts/test-resend-mailer.mjs"
+    "test:mailer": "node scripts/test-resend-mailer.mjs",
+    "test:env": "node scripts/test-env-example.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^8.5.2",

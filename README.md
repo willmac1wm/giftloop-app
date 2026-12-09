@@ -73,8 +73,11 @@ transport** that records outgoing mail to `.giftloop-data/outbox.jsonl`
 instead of sending it — no accounts or keys needed. Configuration lives in
 `.env.example`. The production plug-in points are deliberately small:
 
-- **Database:** implement `api/_lib/stores/productionStore.js` (four
-  methods) and set `GIFTLOOP_STORE=production`.
+- **Database:** `api/_lib/stores/productionStore.js` is implemented and
+  wired (lazy pg client in `api/_lib/stores/pgClient.js`, connection string
+  from `DATABASE_URL` / `GIFTLOOP_DATABASE_URL` env only, fail-closed when
+  unset). To go live: run the one-table DDL in that file's header, supply
+  `DATABASE_URL` via Secure Vault, and set `GIFTLOOP_STORE=production`.
 - **Email:** set `GIFTLOOP_MAILER=resend`, `RESEND_API_KEY`, and
   `GIFTLOOP_FROM_EMAIL` (see `api/_lib/mailers/resendMailer.js`).
 
