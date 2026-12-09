@@ -1,5 +1,5 @@
 import React from 'react';
-import { Gift, Sparkles, Volume2, VolumeX, Snowflake, RotateCcw, Smartphone, Tag } from 'lucide-react';
+import { Sparkles, Volume2, VolumeX, Snowflake, RotateCcw, Smartphone, Tag } from 'lucide-react';
 import { sound } from '../utils/audio';
 
 export default function Navbar({
@@ -25,9 +25,7 @@ export default function Navbar({
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
         {/* Brand */}
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab('secret-santa')}>
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-rose-600 text-white flex items-center justify-center shadow-lg shadow-rose-500/25">
-            <Gift size={22} className="animate-gift-float" />
-          </div>
+          <img src="/icon-192.png" alt="GiftLoop gift box" className="w-10 h-10 rounded-xl shadow-lg shadow-rose-500/25 animate-gift-float" />
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-xl font-heading tracking-tight text-white">
