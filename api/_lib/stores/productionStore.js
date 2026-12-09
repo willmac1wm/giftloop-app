@@ -3,11 +3,14 @@
  *
  * ===========================================================================
  *  STATUS (Dec 9, 2026): the adapter logic is IMPLEMENTED and unit-tested
- *  against a fake client (scripts/test-production-store.mjs). It is NOT
- *  wired to a real database yet — that still needs William's steps:
+ *  against a fake client (scripts/test-production-store.mjs), and the
+ *  client wiring is DONE in api/_lib/store.js via the lazy pg client in
+ *  stores/pgClient.js (connection string from the DATABASE_URL /
+ *  GIFTLOOP_DATABASE_URL env vars only). What still needs William:
  *
  *    1. Pick the database (Supabase suggested) and supply the connection
- *       details via Secure Vault — never in this repo, never in chat.
+ *       string via Secure Vault — never in this repo, never in chat —
+ *       as the DATABASE_URL environment variable where the API runs.
  *    2. Create the table (one-time DDL):
  *
  *         CREATE TABLE IF NOT EXISTS giftloop_exchanges (
@@ -16,12 +19,9 @@
  *           updated_at timestamptz NOT NULL DEFAULT now()
  *         );
  *
- *    3. Wire a client: construct ProductionStore with any object exposing
- *       `query(text, params) -> Promise<{ rows }>` (the `pg` Pool/Client
- *       interface; a Supabase Postgres connection provides this) in
- *       api/_lib/store.js, and set GIFTLOOP_STORE=production.
+ *    3. Set GIFTLOOP_STORE=production in the API environment.
  *
- *  Until a client is wired in, every method throws
+ *  Until DATABASE_URL is set, every method throws
  *  ProductionStoreNotConfiguredError — the same fail-closed behavior this
  *  file had as a stub, so selecting 'production' early can never silently
  *  fall back to the file store or lose data.
