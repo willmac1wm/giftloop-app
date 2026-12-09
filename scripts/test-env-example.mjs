@@ -18,4 +18,10 @@ assert.ok(!readme.includes('Zero Database Tracking'), 'README privacy must not c
 assert.ok(!readme.includes('All pairings and event data are persisted safely in the browser'), 'README privacy must not claim all data stays in the browser');
 assert.ok(readme.includes('Server (hosted) mode'), 'README privacy must describe server (hosted) mode');
 assert.ok(readme.includes('per-member invite'), 'README privacy must describe per-member invite tokens');
+assert.ok(!readme.includes('Zero external email collection'), 'README header must not claim zero email collection (hosted mode emails invites)');
+assert.ok(!readme.includes('Encrypted, URL-safe tokens'), 'README must not call base64-encoded reveal tokens encrypted');
+assert.ok(readme.includes('NOT encryption'), 'README must state reveal-token encoding is not encryption');
+const appJsx = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+assert.ok(!appJsx.includes('Zero email tracking'), 'App footer must not claim zero email tracking');
+assert.ok(!appJsx.includes('encrypted in browser'), 'App footer must not claim tokens are encrypted in browser');
 console.log('ok - env example documents production DB vars, README matches implemented store + hosted-mode privacy');

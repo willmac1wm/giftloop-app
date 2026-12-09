@@ -187,7 +187,7 @@ export default function App() {
             🎁 <strong>GiftLoop</strong> • Privacy-first Secret Santa & White Elephant
           </span>
           <span className="text-slate-400">
-            Zero email tracking • All matching & tokens encrypted in browser
+            Local mode: data stays in your browser • Hosted mode: private invite links — treat them like passwords
           </span>
         </div>
       </footer>

@@ -1,6 +1,6 @@
 # GiftLoop 🎁 — Secret Santa & White Elephant Hub
 
-> A modern, privacy-first **Secret Santa** and **White Elephant** (Yankee Swap / Dirty Santa) web and iPhone application. Zero external email collection, provably fair backtracking shuffling with exclusions, client-side secret reveal links, scannable QR passes, and live turn-by-turn game master.
+> A modern, privacy-first **Secret Santa** and **White Elephant** (Yankee Swap / Dirty Santa) web and iPhone application. Local link mode collects no emails and keeps data in the browser; hosted mode emails private invite links (see Privacy & Security below). Provably fair backtracking shuffling with exclusions, client-side secret reveal links, scannable QR passes, and live turn-by-turn game master.
 
 ---
 
@@ -9,7 +9,7 @@
 ### 🎁 1. Secret Santa Studio (Elfster & DrawNames Alternative)
 - **Circular Hamiltonian Derangement Engine**: Guarantees a single continuous gift circle where no one draws themselves and all mutual/unidirectional exclusion rules are strictly satisfied.
 - **Custom Exclusion Matrix**: Prevent spouses, roommates, or past-year pairs from drawing each other with 1 click.
-- **Client-Side Secret Reveal Links**: Encrypted, URL-safe tokens (`?view=reveal&t=...`) that decrypt only the viewer's assigned match on their device.
+- **Client-Side Secret Reveal Links**: URL-safe tokens (`?view=reveal&t=...`) that encode only the viewer's assigned match and decode on their device. The encoding is base64-style obfuscation, NOT encryption — treat a reveal link like a password and share it only with its recipient.
 - **Instant Sharing**: 1-click copy link, WhatsApp, SMS, and native iOS share sheet integration (`navigator.share`).
 - **Scannable QR Codes**: Generate on-screen QR passes for in-person holiday parties so guests can scan their assignment directly with their phone camera.
 - **Printable Blind Envelopes**: Pre-formatted printable sheet with fold-over lines for physical party envelopes.
